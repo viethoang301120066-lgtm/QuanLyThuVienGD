@@ -30,6 +30,8 @@ namespace GUI
             this.numSoLuong = new System.Windows.Forms.NumericUpDown();
             this.lblNXB = new System.Windows.Forms.Label();
             this.cbNXB = new System.Windows.Forms.ComboBox();
+            this.lblGiaBia = new System.Windows.Forms.Label();
+            this.numGiaBia = new System.Windows.Forms.NumericUpDown();
             this.btnThem = new System.Windows.Forms.Button();
             this.btnSua = new System.Windows.Forms.Button();
             this.btnXoa = new System.Windows.Forms.Button();
@@ -56,6 +58,7 @@ namespace GUI
             this.grpThongTin.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numNamXB)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numSoLuong)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numGiaBia)).BeginInit();
             this.grpLoc.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numNamTu)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numNamDen)).BeginInit();
@@ -71,10 +74,13 @@ namespace GUI
             this.grpThongTin.Text = "Thông tin sách";
             this.grpThongTin.BackColor = System.Drawing.Color.White;
             this.grpThongTin.Padding = new System.Windows.Forms.Padding(8);
+            this.grpThongTin.TabIndex = 0;
             this.grpThongTin.Controls.Add(this.btnLamMoi);
             this.grpThongTin.Controls.Add(this.btnXoa);
             this.grpThongTin.Controls.Add(this.btnSua);
             this.grpThongTin.Controls.Add(this.btnThem);
+            this.grpThongTin.Controls.Add(this.numGiaBia);
+            this.grpThongTin.Controls.Add(this.lblGiaBia);
             this.grpThongTin.Controls.Add(this.cbNXB);
             this.grpThongTin.Controls.Add(this.lblNXB);
             this.grpThongTin.Controls.Add(this.numSoLuong);
@@ -103,6 +109,8 @@ namespace GUI
             this.txtMaSach.Location = new System.Drawing.Point(110, 30);
             this.txtMaSach.Size = new System.Drawing.Size(80, 30);
             this.txtMaSach.ReadOnly = true;
+            this.txtMaSach.TabStop = false;
+            this.txtMaSach.MaxLength = 10;
             //
             // lblTen
             //
@@ -116,6 +124,7 @@ namespace GUI
             this.txtTenSach.Name = "txtTenSach";
             this.txtTenSach.Location = new System.Drawing.Point(290, 30);
             this.txtTenSach.Size = new System.Drawing.Size(360, 30);
+            this.txtTenSach.TabIndex = 1;
             //
             // lblNamXB
             //
@@ -128,10 +137,11 @@ namespace GUI
             //
             this.numNamXB.Name = "numNamXB";
             this.numNamXB.Location = new System.Drawing.Point(760, 30);
-            this.numNamXB.Size = new System.Drawing.Size(100, 30);
-            this.numNamXB.Minimum = new decimal(1900);
+            this.numNamXB.Size = new System.Drawing.Size(110, 30);
+            this.numNamXB.Minimum = new decimal(1000);
             this.numNamXB.Maximum = new decimal(2100);
             this.numNamXB.Value = new decimal(2024);
+            this.numNamXB.TabIndex = 2;
             //
             // lblTheLoai
             //
@@ -146,6 +156,7 @@ namespace GUI
             this.cbTheLoai.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbTheLoai.Location = new System.Drawing.Point(110, 70);
             this.cbTheLoai.Size = new System.Drawing.Size(200, 31);
+            this.cbTheLoai.TabIndex = 3;
             //
             // lblTacGia
             //
@@ -160,6 +171,7 @@ namespace GUI
             this.cbTacGia.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbTacGia.Location = new System.Drawing.Point(410, 70);
             this.cbTacGia.Size = new System.Drawing.Size(240, 31);
+            this.cbTacGia.TabIndex = 4;
             //
             // lblSoLuong
             //
@@ -172,10 +184,11 @@ namespace GUI
             //
             this.numSoLuong.Name = "numSoLuong";
             this.numSoLuong.Location = new System.Drawing.Point(760, 70);
-            this.numSoLuong.Size = new System.Drawing.Size(100, 30);
+            this.numSoLuong.Size = new System.Drawing.Size(110, 30);
             this.numSoLuong.Minimum = new decimal(0);
             this.numSoLuong.Maximum = new decimal(10000);
             this.numSoLuong.Value = new decimal(1);
+            this.numSoLuong.TabIndex = 5;
             //
             // lblNXB
             //
@@ -190,13 +203,33 @@ namespace GUI
             this.cbNXB.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbNXB.Location = new System.Drawing.Point(110, 110);
             this.cbNXB.Size = new System.Drawing.Size(200, 31);
+            this.cbNXB.TabIndex = 6;
+            //
+            // lblGiaBia
+            //
+            this.lblGiaBia.Name = "lblGiaBia";
+            this.lblGiaBia.AutoSize = true;
+            this.lblGiaBia.Location = new System.Drawing.Point(330, 113);
+            this.lblGiaBia.Text = "Giá bìa";
+            //
+            // numGiaBia
+            //
+            this.numGiaBia.Name = "numGiaBia";
+            this.numGiaBia.Location = new System.Drawing.Point(410, 110);
+            this.numGiaBia.Size = new System.Drawing.Size(130, 30);
+            this.numGiaBia.Minimum = new decimal(0);
+            this.numGiaBia.Maximum = new decimal(50000000);
+            this.numGiaBia.Increment = new decimal(5000);
+            this.numGiaBia.ThousandsSeparator = true;
+            this.numGiaBia.TabIndex = 7;
             //
             // btnThem
             //
             this.btnThem.Name = "btnThem";
             this.btnThem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnThem.Location = new System.Drawing.Point(410, 108);
-            this.btnThem.Size = new System.Drawing.Size(100, 34);
+            this.btnThem.Location = new System.Drawing.Point(556, 108);
+            this.btnThem.Size = new System.Drawing.Size(92, 34);
+            this.btnThem.TabIndex = 8;
             this.btnThem.Text = "Thêm";
             this.btnThem.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnThem.BackColor = System.Drawing.Color.FromArgb(16, 185, 129);
@@ -208,8 +241,9 @@ namespace GUI
             //
             this.btnSua.Name = "btnSua";
             this.btnSua.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSua.Location = new System.Drawing.Point(520, 108);
-            this.btnSua.Size = new System.Drawing.Size(100, 34);
+            this.btnSua.Location = new System.Drawing.Point(656, 108);
+            this.btnSua.Size = new System.Drawing.Size(92, 34);
+            this.btnSua.TabIndex = 9;
             this.btnSua.Text = "Sửa";
             this.btnSua.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSua.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
@@ -221,8 +255,9 @@ namespace GUI
             //
             this.btnXoa.Name = "btnXoa";
             this.btnXoa.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnXoa.Location = new System.Drawing.Point(630, 108);
-            this.btnXoa.Size = new System.Drawing.Size(100, 34);
+            this.btnXoa.Location = new System.Drawing.Point(756, 108);
+            this.btnXoa.Size = new System.Drawing.Size(92, 34);
+            this.btnXoa.TabIndex = 10;
             this.btnXoa.Text = "Xóa";
             this.btnXoa.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnXoa.BackColor = System.Drawing.Color.FromArgb(239, 68, 68);
@@ -234,8 +269,9 @@ namespace GUI
             //
             this.btnLamMoi.Name = "btnLamMoi";
             this.btnLamMoi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLamMoi.Location = new System.Drawing.Point(740, 108);
-            this.btnLamMoi.Size = new System.Drawing.Size(100, 34);
+            this.btnLamMoi.Location = new System.Drawing.Point(856, 108);
+            this.btnLamMoi.Size = new System.Drawing.Size(96, 34);
+            this.btnLamMoi.TabIndex = 11;
             this.btnLamMoi.Text = "Làm mới";
             this.btnLamMoi.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnLamMoi.BackColor = System.Drawing.Color.White;
@@ -250,6 +286,7 @@ namespace GUI
             this.grpLoc.Text = "Lọc và tìm kiếm thông minh";
             this.grpLoc.BackColor = System.Drawing.Color.White;
             this.grpLoc.Padding = new System.Windows.Forms.Padding(8);
+            this.grpLoc.TabIndex = 1;
             this.grpLoc.Controls.Add(this.btnXoaLoc);
             this.grpLoc.Controls.Add(this.cbTinhTrang);
             this.grpLoc.Controls.Add(this.numNamDen);
@@ -275,13 +312,14 @@ namespace GUI
             this.txtTimKiem.Name = "txtTimKiem";
             this.txtTimKiem.Location = new System.Drawing.Point(110, 30);
             this.txtTimKiem.Size = new System.Drawing.Size(420, 30);
+            this.txtTimKiem.TabIndex = 1;
             //
             // lblGoiY
             //
             this.lblGoiY.Name = "lblGoiY";
             this.lblGoiY.AutoSize = true;
             this.lblGoiY.Location = new System.Drawing.Point(540, 34);
-            this.lblGoiY.Text = "Gõ không dấu, nhiều từ, theo tên/tác giả/thể loại/NXB/năm. VD: \"clean martin\"";
+            this.lblGoiY.Text = "Gõ không dấu, đa từ (tên/tác giả/thể loại/NXB). VD: \"dac nhan tam\"";
             this.lblGoiY.ForeColor = System.Drawing.Color.Gray;
             this.lblGoiY.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Italic);
             //
@@ -291,6 +329,7 @@ namespace GUI
             this.cbLocTheLoai.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbLocTheLoai.Location = new System.Drawing.Point(15, 68);
             this.cbLocTheLoai.Size = new System.Drawing.Size(170, 31);
+            this.cbLocTheLoai.TabIndex = 2;
             this.cbLocTheLoai.SelectedIndexChanged += new System.EventHandler(this.BoLoc_Changed);
             //
             // cbLocTacGia
@@ -299,6 +338,7 @@ namespace GUI
             this.cbLocTacGia.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbLocTacGia.Location = new System.Drawing.Point(195, 68);
             this.cbLocTacGia.Size = new System.Drawing.Size(170, 31);
+            this.cbLocTacGia.TabIndex = 3;
             this.cbLocTacGia.SelectedIndexChanged += new System.EventHandler(this.BoLoc_Changed);
             //
             // cbLocNXB
@@ -307,6 +347,7 @@ namespace GUI
             this.cbLocNXB.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbLocNXB.Location = new System.Drawing.Point(375, 68);
             this.cbLocNXB.Size = new System.Drawing.Size(170, 31);
+            this.cbLocNXB.TabIndex = 4;
             this.cbLocNXB.SelectedIndexChanged += new System.EventHandler(this.BoLoc_Changed);
             //
             // lblNamTu
@@ -324,6 +365,7 @@ namespace GUI
             this.numNamTu.Minimum = new decimal(0);
             this.numNamTu.Maximum = new decimal(2100);
             this.numNamTu.Value = new decimal(0);
+            this.numNamTu.TabIndex = 5;
             this.numNamTu.ValueChanged += new System.EventHandler(this.BoLoc_Changed);
             //
             // lblDen
@@ -341,6 +383,7 @@ namespace GUI
             this.numNamDen.Minimum = new decimal(0);
             this.numNamDen.Maximum = new decimal(2100);
             this.numNamDen.Value = new decimal(0);
+            this.numNamDen.TabIndex = 6;
             this.numNamDen.ValueChanged += new System.EventHandler(this.BoLoc_Changed);
             //
             // cbTinhTrang
@@ -349,6 +392,7 @@ namespace GUI
             this.cbTinhTrang.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbTinhTrang.Location = new System.Drawing.Point(777, 68);
             this.cbTinhTrang.Size = new System.Drawing.Size(110, 31);
+            this.cbTinhTrang.TabIndex = 7;
             this.cbTinhTrang.SelectedIndexChanged += new System.EventHandler(this.BoLoc_Changed);
             //
             // btnXoaLoc
@@ -357,6 +401,7 @@ namespace GUI
             this.btnXoaLoc.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnXoaLoc.Location = new System.Drawing.Point(895, 67);
             this.btnXoaLoc.Size = new System.Drawing.Size(90, 34);
+            this.btnXoaLoc.TabIndex = 8;
             this.btnXoaLoc.Text = "Xóa lọc";
             this.btnXoaLoc.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnXoaLoc.BackColor = System.Drawing.Color.White;
@@ -369,6 +414,7 @@ namespace GUI
             this.pnlDuoi.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlDuoi.Size = new System.Drawing.Size(1000, 42);
             this.pnlDuoi.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
+            this.pnlDuoi.TabIndex = 3;
             this.pnlDuoi.Controls.Add(this.lblKetQua);
             this.pnlDuoi.Controls.Add(this.btnXuatExcel);
             this.pnlDuoi.Controls.Add(this.btnIn);
@@ -377,7 +423,8 @@ namespace GUI
             //
             this.btnIn.Name = "btnIn";
             this.btnIn.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btnIn.Size = new System.Drawing.Size(110, 34);
+            this.btnIn.Size = new System.Drawing.Size(138, 34);
+            this.btnIn.TabIndex = 2;
             this.btnIn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnIn.Text = "In / Xem trước";
             this.btnIn.BackColor = System.Drawing.Color.White;
@@ -390,6 +437,7 @@ namespace GUI
             this.btnXuatExcel.Name = "btnXuatExcel";
             this.btnXuatExcel.Dock = System.Windows.Forms.DockStyle.Right;
             this.btnXuatExcel.Size = new System.Drawing.Size(110, 34);
+            this.btnXuatExcel.TabIndex = 1;
             this.btnXuatExcel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnXuatExcel.Text = "Xuất Excel";
             this.btnXuatExcel.BackColor = System.Drawing.Color.FromArgb(21, 128, 61);
@@ -410,6 +458,7 @@ namespace GUI
             //
             this.dgvSach.Name = "dgvSach";
             this.dgvSach.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvSach.TabIndex = 2;
             this.dgvSach.SelectionChanged += new System.EventHandler(this.dgvSach_SelectionChanged);
             this.dgvSach.DataBindingComplete += new System.Windows.Forms.DataGridViewBindingCompleteEventHandler(this.dgvSach_DataBindingComplete);
             //
@@ -420,7 +469,8 @@ namespace GUI
             //
             // frmSach
             //
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(1000, 640);
             this.Controls.Add(this.dgvSach);
             this.Controls.Add(this.pnlDuoi);
@@ -431,14 +481,18 @@ namespace GUI
             this.Text = "Quản lý sách";
             this.Load += new System.EventHandler(this.frmSach_Load);
             this.grpThongTin.ResumeLayout(false);
+            this.grpThongTin.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numNamXB)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numSoLuong)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numGiaBia)).EndInit();
             this.grpLoc.ResumeLayout(false);
+            this.grpLoc.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numNamTu)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numNamDen)).EndInit();
             this.pnlDuoi.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvSach)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
         }
 
         #endregion
@@ -458,6 +512,8 @@ namespace GUI
         private System.Windows.Forms.NumericUpDown numSoLuong;
         private System.Windows.Forms.Label lblNXB;
         private System.Windows.Forms.ComboBox cbNXB;
+        private System.Windows.Forms.Label lblGiaBia;
+        private System.Windows.Forms.NumericUpDown numGiaBia;
         private System.Windows.Forms.Button btnThem;
         private System.Windows.Forms.Button btnSua;
         private System.Windows.Forms.Button btnXoa;

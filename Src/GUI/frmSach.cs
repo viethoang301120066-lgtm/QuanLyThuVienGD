@@ -9,12 +9,18 @@ namespace GUI
     public partial class frmSach : Form
     {
         private readonly SachBLL _bll = new SachBLL();
-        private bool _dangTai = true;   // chặn sự kiện lọc khi đang khởi tạo combobox
+        private bool _dangTai = true;     // chặn sự kiện lọc khi đang khởi tạo combobox
+        private bool _dangNapLuoi;        // N-12: tránh nạp lại lưới ghi đè ô đang soạn
+        private byte[] _currentRowVersion;
 
         public frmSach()
         {
             InitializeComponent();
             UI.StyleGrid(dgvSach);
+            // T-05: giới hạn độ dài nhập khớp CSDL
+            txtTenSach.MaxLength = QuyDinh.MaxLenTenSach;
+            txtTimKiem.MaxLength = 200;
+            dgvSach.CellClick += (s, ev) => { if (ev.RowIndex >= 0) NapDongHienTai(); };
         }
 
         private void frmSach_Load(object sender, EventArgs e)
@@ -32,11 +38,15 @@ namespace GUI
                 UI.BindCombo(cbLocNXB, nxb.Search(), "-- Mọi NXB --");
                 cbTinhTrang.Items.AddRange(new object[] { "Tất cả", "Còn sách", "Hết sách" });
                 cbTinhTrang.SelectedIndex = 0;
-                numNamXB.Maximum = DateTime.Now.Year;
-                numNamXB.Value = DateTime.Now.Year;
+
+                // T-12 & T-03: Minimum = 1000 khớp BLL, Maximum = năm hiện tại máy chủ
+                int namHienTai = TaiKhoanBLL.GetServerDate().Year;
+                numNamXB.Minimum = QuyDinh.NamXuatBanToiThieu;
+                numNamXB.Maximum = namHienTai;
+                numNamXB.Value = namHienTai;
             });
             _dangTai = false;
-            TaiDanhSach();
+            TaiDanhSach(napDongDau: true);
             txtTimKiem.TextChanged += (s, ev) => { tmrTimKiem.Stop(); tmrTimKiem.Start(); };
         }
 
@@ -52,33 +62,51 @@ namespace GUI
             ConSach = cbTinhTrang.SelectedIndex == 1 ? true : cbTinhTrang.SelectedIndex == 2 ? false : (bool?)null
         };
 
-        private void TaiDanhSach(int chonMa = 0)
+        private void TaiDanhSach(int chonMa = 0, bool napDongDau = false)
         {
             if (_dangTai) return;
             UI.Try(() =>
             {
-                dgvSach.DataSource = _bll.Search(LayBoLoc());
-                UI.Columns(dgvSach, "MaSach:Mã", "TenSach:Tên sách", "TenTheLoai:Thể loại", "TenTacGia:Tác giả",
-                    "TenNXB:Nhà XB", "NamXB:Năm", "SoLuong:Tổng", "SoLuongCon:Còn");
-                dgvSach.Columns["TenSach"].FillWeight = 250;
-                lblKetQua.Text = $"  Tìm thấy {dgvSach.Rows.Count} đầu sách. (Dòng đỏ = hết sách)";
-
-                if (chonMa > 0)
+                _dangNapLuoi = true;
+                try
                 {
-                    foreach (DataGridViewRow r in dgvSach.Rows)
+                    dgvSach.DataSource = _bll.Search(LayBoLoc());
+                    UI.Columns(dgvSach, "MaSach:Mã", "TenSach:Tên sách", "TenTheLoai:Thể loại", "TenTacGia:Tác giả",
+                        "TenNXB:Nhà XB", "NamXB:Năm", "GiaBia:Giá bìa", "SoLuong:Tổng", "SoLuongCon:Còn");
+                    dgvSach.Columns["MaSach"].FillWeight = 42;
+                    dgvSach.Columns["TenSach"].FillWeight = 210;
+                    dgvSach.Columns["TenTheLoai"].FillWeight = 115;
+                    dgvSach.Columns["TenTacGia"].FillWeight = 115;
+                    dgvSach.Columns["TenNXB"].FillWeight = 110;
+                    dgvSach.Columns["NamXB"].FillWeight = 52;
+                    dgvSach.Columns["GiaBia"].FillWeight = 85;
+                    dgvSach.Columns["SoLuong"].FillWeight = 50;
+                    dgvSach.Columns["SoLuongCon"].FillWeight = 50;
+                    lblKetQua.Text = $"  Tìm thấy {dgvSach.Rows.Count} đầu sách. (Dòng đỏ = hết sách)";
+
+                    if (chonMa > 0)
                     {
-                        if (Convert.ToInt32(r.Cells["MaSach"].Value) == chonMa)
+                        foreach (DataGridViewRow r in dgvSach.Rows)
                         {
-                            r.Selected = true;
-                            dgvSach.CurrentCell = r.Cells["TenSach"];
-                            break;
+                            if (Convert.ToInt32(r.Cells["MaSach"].Value) == chonMa)
+                            {
+                                r.Selected = true;
+                                dgvSach.CurrentCell = r.Cells["TenSach"];
+                                break;
+                            }
                         }
                     }
                 }
+                finally
+                {
+                    _dangNapLuoi = false;
+                }
+
+                if (chonMa > 0 || (napDongDau && dgvSach.Rows.Count > 0))
+                    NapDongHienTai();
             });
         }
 
-        // Gõ phím: đợi 300ms sau lần gõ cuối mới tìm (tránh truy vấn liên tục)
         private void tmrTimKiem_Tick(object sender, EventArgs e)
         {
             tmrTimKiem.Stop();
@@ -107,7 +135,7 @@ namespace GUI
         }
 
         // ---------------- CRUD ----------------
-        private void dgvSach_SelectionChanged(object sender, EventArgs e)
+        private void NapDongHienTai()
         {
             if (dgvSach.CurrentRow == null) return;
             var r = ((DataRowView)dgvSach.CurrentRow.DataBoundItem).Row;
@@ -116,10 +144,28 @@ namespace GUI
             cbTheLoai.SelectedValue = r["MaTheLoai"];
             cbTacGia.SelectedValue = r["MaTacGia"];
             cbNXB.SelectedValue = r["MaNXB"];
+            _currentRowVersion = r.Table.Columns.Contains("RowVersion") ? r["RowVersion"] as byte[] : null;
+
+            // T-12: không âm thầm ép năm xuất bản nếu ngoài khoảng hợp lệ
             decimal nam = Convert.ToDecimal(r["NamXB"]);
-            numNamXB.Value = Math.Max(numNamXB.Minimum, Math.Min(numNamXB.Maximum, nam));
+            if (nam < numNamXB.Minimum || nam > numNamXB.Maximum)
+            {
+                UI.Warn($"Năm xuất bản của sách ({nam}) nằm ngoài khoảng cho phép ({numNamXB.Minimum}–{numNamXB.Maximum}).");
+                numNamXB.Value = Math.Max(numNamXB.Minimum, Math.Min(numNamXB.Maximum, nam));
+            }
+            else numNamXB.Value = nam;
+
             decimal sl = Convert.ToDecimal(r["SoLuong"]);
             numSoLuong.Value = Math.Max(numSoLuong.Minimum, Math.Min(numSoLuong.Maximum, sl));
+
+            decimal gia = r.Table.Columns.Contains("GiaBia") && r["GiaBia"] != DBNull.Value ? Convert.ToDecimal(r["GiaBia"]) : 0;
+            numGiaBia.Value = Math.Max(numGiaBia.Minimum, Math.Min(numGiaBia.Maximum, gia));
+        }
+
+        private void dgvSach_SelectionChanged(object sender, EventArgs e)
+        {
+            if (_dangNapLuoi) return;
+            NapDongHienTai();
         }
 
         private SachDTO DocForm() => new SachDTO
@@ -130,7 +176,10 @@ namespace GUI
             MaTacGia = UI.SelectedId(cbTacGia) ?? 0,
             MaNXB = UI.SelectedId(cbNXB) ?? 0,
             NamXB = (int)numNamXB.Value,
-            SoLuong = (int)numSoLuong.Value
+            SoLuong = (int)numSoLuong.Value,
+            GiaBia = numGiaBia.Value,
+            TrangThai = true,
+            RowVersion = _currentRowVersion
         };
 
         private void btnThem_Click(object sender, EventArgs e)
@@ -167,15 +216,18 @@ namespace GUI
 
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
+            _dangNapLuoi = true;
             dgvSach.ClearSelection();
+            _dangNapLuoi = false;
+            _currentRowVersion = null;
             txtMaSach.Clear();
             txtTenSach.Clear();
             numSoLuong.Value = 1;
+            numGiaBia.Value = 0;
             numNamXB.Value = numNamXB.Maximum;
             txtTenSach.Focus();
         }
 
-        // ---------------- Xuất file (theo kết quả lọc hiện tại) ----------------
         private void btnXuatExcel_Click(object sender, EventArgs e) => XuatFile.XuatExcel(dgvSach, "Danh sách sách");
         private void btnIn_Click(object sender, EventArgs e) => XuatFile.InBang(dgvSach, "Danh sách sách");
     }

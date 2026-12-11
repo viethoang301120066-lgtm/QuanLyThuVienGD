@@ -60,6 +60,7 @@ namespace GUI
             // grpThongTin
             //
             this.grpThongTin.Name = "grpThongTin";
+            this.grpThongTin.TabIndex = 0;
             this.grpThongTin.Dock = System.Windows.Forms.DockStyle.Top;
             this.grpThongTin.Size = new System.Drawing.Size(1000, 200);
             this.grpThongTin.Text = "Thông tin độc giả";
@@ -99,6 +100,8 @@ namespace GUI
             // txtMaDocGia
             //
             this.txtMaDocGia.Name = "txtMaDocGia";
+            this.txtMaDocGia.TabStop = false;
+            this.txtMaDocGia.MaxLength = 10;
             this.txtMaDocGia.Location = new System.Drawing.Point(110, 30);
             this.txtMaDocGia.Size = new System.Drawing.Size(80, 30);
             this.txtMaDocGia.ReadOnly = true;
@@ -113,6 +116,7 @@ namespace GUI
             // txtHoTen
             //
             this.txtHoTen.Name = "txtHoTen";
+            this.txtHoTen.TabIndex = 1;
             this.txtHoTen.Location = new System.Drawing.Point(290, 30);
             this.txtHoTen.Size = new System.Drawing.Size(260, 30);
             //
@@ -126,6 +130,7 @@ namespace GUI
             // cbGioiTinh
             //
             this.cbGioiTinh.Name = "cbGioiTinh";
+            this.cbGioiTinh.TabIndex = 2;
             this.cbGioiTinh.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbGioiTinh.Location = new System.Drawing.Point(660, 30);
             this.cbGioiTinh.Size = new System.Drawing.Size(90, 31);
@@ -140,6 +145,7 @@ namespace GUI
             // dtpNgaySinh
             //
             this.dtpNgaySinh.Name = "dtpNgaySinh";
+            this.dtpNgaySinh.TabIndex = 3;
             this.dtpNgaySinh.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpNgaySinh.CustomFormat = "dd/MM/yyyy";
             this.dtpNgaySinh.Location = new System.Drawing.Point(110, 70);
@@ -156,6 +162,7 @@ namespace GUI
             // txtSoDienThoai
             //
             this.txtSoDienThoai.Name = "txtSoDienThoai";
+            this.txtSoDienThoai.TabIndex = 4;
             this.txtSoDienThoai.Location = new System.Drawing.Point(330, 70);
             this.txtSoDienThoai.Size = new System.Drawing.Size(150, 30);
             //
@@ -169,6 +176,7 @@ namespace GUI
             // txtEmail
             //
             this.txtEmail.Name = "txtEmail";
+            this.txtEmail.TabIndex = 5;
             this.txtEmail.Location = new System.Drawing.Point(560, 70);
             this.txtEmail.Size = new System.Drawing.Size(260, 30);
             //
@@ -182,22 +190,24 @@ namespace GUI
             // txtDiaChi
             //
             this.txtDiaChi.Name = "txtDiaChi";
+            this.txtDiaChi.TabIndex = 6;
             this.txtDiaChi.Location = new System.Drawing.Point(110, 110);
-            this.txtDiaChi.Size = new System.Drawing.Size(370, 30);
+            this.txtDiaChi.Size = new System.Drawing.Size(365, 30);
             //
             // lblNgayLap
             //
             this.lblNgayLap.Name = "lblNgayLap";
             this.lblNgayLap.AutoSize = true;
-            this.lblNgayLap.Location = new System.Drawing.Point(500, 113);
+            this.lblNgayLap.Location = new System.Drawing.Point(490, 113);
             this.lblNgayLap.Text = "Lập thẻ";
             //
             // dtpNgayLapThe
             //
             this.dtpNgayLapThe.Name = "dtpNgayLapThe";
+            this.dtpNgayLapThe.TabIndex = 7;
             this.dtpNgayLapThe.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpNgayLapThe.CustomFormat = "dd/MM/yyyy";
-            this.dtpNgayLapThe.Location = new System.Drawing.Point(560, 110);
+            this.dtpNgayLapThe.Location = new System.Drawing.Point(568, 110);
             this.dtpNgayLapThe.Size = new System.Drawing.Size(120, 30);
             this.dtpNgayLapThe.ValueChanged += new System.EventHandler(this.dtpNgayLapThe_ValueChanged);
             //
@@ -205,20 +215,22 @@ namespace GUI
             //
             this.lblHetHan.Name = "lblHetHan";
             this.lblHetHan.AutoSize = true;
-            this.lblHetHan.Location = new System.Drawing.Point(690, 113);
+            this.lblHetHan.Location = new System.Drawing.Point(702, 113);
             this.lblHetHan.Text = "Hết hạn";
             //
             // dtpNgayHetHan
             //
             this.dtpNgayHetHan.Name = "dtpNgayHetHan";
+            this.dtpNgayHetHan.TabIndex = 8;
             this.dtpNgayHetHan.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpNgayHetHan.CustomFormat = "dd/MM/yyyy";
-            this.dtpNgayHetHan.Location = new System.Drawing.Point(760, 110);
+            this.dtpNgayHetHan.Location = new System.Drawing.Point(780, 110);
             this.dtpNgayHetHan.Size = new System.Drawing.Size(120, 30);
             //
             // btnThem
             //
             this.btnThem.Name = "btnThem";
+            this.btnThem.TabIndex = 9;
             this.btnThem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnThem.Location = new System.Drawing.Point(110, 152);
             this.btnThem.Size = new System.Drawing.Size(100, 34);
@@ -232,6 +244,7 @@ namespace GUI
             // btnSua
             //
             this.btnSua.Name = "btnSua";
+            this.btnSua.TabIndex = 10;
             this.btnSua.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSua.Location = new System.Drawing.Point(220, 152);
             this.btnSua.Size = new System.Drawing.Size(100, 34);
@@ -245,6 +258,7 @@ namespace GUI
             // btnXoa
             //
             this.btnXoa.Name = "btnXoa";
+            this.btnXoa.TabIndex = 11;
             this.btnXoa.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnXoa.Location = new System.Drawing.Point(330, 152);
             this.btnXoa.Size = new System.Drawing.Size(100, 34);
@@ -258,6 +272,7 @@ namespace GUI
             // btnLamMoi
             //
             this.btnLamMoi.Name = "btnLamMoi";
+            this.btnLamMoi.TabIndex = 12;
             this.btnLamMoi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLamMoi.Location = new System.Drawing.Point(440, 152);
             this.btnLamMoi.Size = new System.Drawing.Size(100, 34);
@@ -270,9 +285,10 @@ namespace GUI
             // btnGiaHan
             //
             this.btnGiaHan.Name = "btnGiaHan";
+            this.btnGiaHan.TabIndex = 13;
             this.btnGiaHan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnGiaHan.Location = new System.Drawing.Point(550, 152);
-            this.btnGiaHan.Size = new System.Drawing.Size(145, 34);
+            this.btnGiaHan.Size = new System.Drawing.Size(180, 34);
             this.btnGiaHan.Text = "Gia hạn (+1 năm)";
             this.btnGiaHan.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnGiaHan.BackColor = System.Drawing.Color.FromArgb(217, 119, 6);
@@ -283,6 +299,7 @@ namespace GUI
             // grpLoc
             //
             this.grpLoc.Name = "grpLoc";
+            this.grpLoc.TabIndex = 1;
             this.grpLoc.Dock = System.Windows.Forms.DockStyle.Top;
             this.grpLoc.Size = new System.Drawing.Size(1000, 75);
             this.grpLoc.Text = "Lọc và tìm kiếm thông minh";
@@ -304,6 +321,7 @@ namespace GUI
             // txtTimKiem
             //
             this.txtTimKiem.Name = "txtTimKiem";
+            this.txtTimKiem.TabIndex = 1;
             this.txtTimKiem.Location = new System.Drawing.Point(110, 30);
             this.txtTimKiem.Size = new System.Drawing.Size(340, 30);
             //
@@ -317,6 +335,7 @@ namespace GUI
             // cbTinhTrang
             //
             this.cbTinhTrang.Name = "cbTinhTrang";
+            this.cbTinhTrang.TabIndex = 2;
             this.cbTinhTrang.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbTinhTrang.Location = new System.Drawing.Point(555, 30);
             this.cbTinhTrang.Size = new System.Drawing.Size(200, 31);
@@ -334,6 +353,7 @@ namespace GUI
             // pnlDuoi
             //
             this.pnlDuoi.Name = "pnlDuoi";
+            this.pnlDuoi.TabIndex = 3;
             this.pnlDuoi.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlDuoi.Size = new System.Drawing.Size(1000, 42);
             this.pnlDuoi.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
@@ -344,8 +364,9 @@ namespace GUI
             // btnIn
             //
             this.btnIn.Name = "btnIn";
+            this.btnIn.TabIndex = 2;
             this.btnIn.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btnIn.Size = new System.Drawing.Size(110, 34);
+            this.btnIn.Size = new System.Drawing.Size(138, 34);
             this.btnIn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnIn.Text = "In / Xem trước";
             this.btnIn.BackColor = System.Drawing.Color.White;
@@ -356,6 +377,7 @@ namespace GUI
             // btnXuatExcel
             //
             this.btnXuatExcel.Name = "btnXuatExcel";
+            this.btnXuatExcel.TabIndex = 1;
             this.btnXuatExcel.Dock = System.Windows.Forms.DockStyle.Right;
             this.btnXuatExcel.Size = new System.Drawing.Size(110, 34);
             this.btnXuatExcel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -377,6 +399,7 @@ namespace GUI
             // dgvDocGia
             //
             this.dgvDocGia.Name = "dgvDocGia";
+            this.dgvDocGia.TabIndex = 2;
             this.dgvDocGia.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvDocGia.SelectionChanged += new System.EventHandler(this.dgvDocGia_SelectionChanged);
             this.dgvDocGia.DataBindingComplete += new System.Windows.Forms.DataGridViewBindingCompleteEventHandler(this.dgvDocGia_DataBindingComplete);
@@ -388,7 +411,8 @@ namespace GUI
             //
             // frmDocGia
             //
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(1000, 640);
             this.Controls.Add(this.dgvDocGia);
             this.Controls.Add(this.pnlDuoi);
@@ -399,10 +423,13 @@ namespace GUI
             this.Text = "Quản lý độc giả";
             this.Load += new System.EventHandler(this.frmDocGia_Load);
             this.grpThongTin.ResumeLayout(false);
+            this.grpThongTin.PerformLayout();
             this.grpLoc.ResumeLayout(false);
+            this.grpLoc.PerformLayout();
             this.pnlDuoi.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvDocGia)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
         }
 
         #endregion
