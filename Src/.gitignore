@@ -1,0 +1,16 @@
+# Build artifacts
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.log
+
+# Visual Studio
+.vs/
+*.sln.docstates
+packages/
+
+# Local backups & exports
+*.bak
+*.xlsx

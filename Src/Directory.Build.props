@@ -1,0 +1,7 @@
+<Project>
+  <!-- N-07: Chỉ nạp gói ReferenceAssemblies khi máy build chưa có sẵn .NET Framework 4.8 Developer Pack
+       (giúp build offline 100% trên máy Windows phòng thực hành). -->
+  <ItemGroup Condition="'$(OS)' != 'Windows_NT' Or (!Exists('$(ProgramFiles)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll') And !Exists('$(ProgramFiles(x86))\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll'))">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="All" />
+  </ItemGroup>
+</Project>
