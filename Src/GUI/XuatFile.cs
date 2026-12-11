@@ -9,7 +9,7 @@ using BLL;
 
 namespace GUI
 {
-    /// <summary>Xuất Excel và in ấn (xem trước khi in) cho dữ liệu trên DataGridView.</summary>
+    /// <summary>Xuất Excel và in ấn (xem trước khi in) cho dữ liệu trên DataGridView (N-05, N-10, T-03, T-17).</summary>
     public static class XuatFile
     {
         private static List<DataGridViewColumn> CotHienThi(DataGridView g) =>
@@ -44,6 +44,7 @@ namespace GUI
             var data = g.Rows.Cast<DataGridViewRow>()
                 .Select(r => cols.Select(c => Convert.ToString(r.Cells[c.Index].FormattedValue)).ToArray()).ToList();
             float tongTrongSo = cols.Sum(c => c.FillWeight);
+            string tenDonVi = QuyDinh.TenDonVi;
 
             int dong = 0, trang = 0;
             var doc = new PrintDocument { DocumentName = tieuDe };
@@ -62,11 +63,12 @@ namespace GUI
                 using (var but = new Pen(Color.Silver))
                 using (var nenTieuDe = new SolidBrush(UI.MauChinh))
                 using (var sf = new StringFormat { Trimming = StringTrimming.EllipsisCharacter, FormatFlags = StringFormatFlags.NoWrap, LineAlignment = StringAlignment.Center })
+                using (var giua = new StringFormat { Alignment = StringAlignment.Center })
                 {
                     if (trang == 1)
                     {
-                        gr.DrawString("THƯ VIỆN - " + tieuDe.ToUpper(), fTieuDe, Brushes.Black,
-                            new RectangleF(vung.Left, y, vung.Width, 34), new StringFormat { Alignment = StringAlignment.Center });
+                        gr.DrawString($"{tenDonVi} - {tieuDe.ToUpper()}", fTieuDe, Brushes.Black,
+                            new RectangleF(vung.Left, y, vung.Width, 34), giua);
                         y += 38;
                         gr.DrawString($"Ngày in: {DateTime.Now:dd/MM/yyyy HH:mm}    Người in: {PhienDangNhap.TaiKhoan?.HoTen}    " +
                                       $"Tổng số dòng: {data.Count}", f, Brushes.DimGray, vung.Left, y);
@@ -76,7 +78,6 @@ namespace GUI
                     float rowH = f.GetHeight(gr) + 10;
                     float[] rong = cols.Select(c => vung.Width * c.FillWeight / tongTrongSo).ToArray();
 
-                    // Dòng tiêu đề cột
                     float x = vung.Left;
                     for (int c = 0; c < cols.Count; c++)
                     {
@@ -87,7 +88,6 @@ namespace GUI
                     }
                     y += rowH;
 
-                    // Dữ liệu
                     while (dong < data.Count && y + rowH <= vung.Bottom - 20)
                     {
                         x = vung.Left;
@@ -108,24 +108,35 @@ namespace GUI
             XemTruoc(doc);
         }
 
-        // ======================= IN PHIẾU MƯỢN =======================
-        public static void InPhieuMuon(int maPhieu, string docGia, DateTime hanTra, IList<string> dsSach)
+        // ======================= IN / IN LẠI PHIẾU MƯỢN (N-05, T-03) =======================
+        public static void InPhieuMuon(
+            int maPhieu, string docGia, DateTime ngayMuon, DateTime hanTra,
+            IList<string> dsSach, string thuThu = null)
         {
+            string tenDonVi = QuyDinh.TenDonVi;
+            string diaChiDonVi = QuyDinh.DiaChiDonVi;
+            string nguoiLap = string.IsNullOrWhiteSpace(thuThu) ? PhienDangNhap.TaiKhoan?.HoTen : thuThu;
+
             var doc = new PrintDocument { DocumentName = "Phiếu mượn " + maPhieu };
             doc.PrintPage += (s, e) =>
             {
                 var gr = e.Graphics;
                 var v = e.MarginBounds;
                 float y = v.Top;
-                var giua = new StringFormat { Alignment = StringAlignment.Center };
+                using (var giua = new StringFormat { Alignment = StringAlignment.Center })
                 using (var fTo = new Font("Segoe UI", 18, FontStyle.Bold))
                 using (var fDam = new Font("Segoe UI", 11, FontStyle.Bold))
                 using (var f = new Font("Segoe UI", 11))
                 using (var fNghieng = new Font("Segoe UI", 10, FontStyle.Italic))
                 {
-                    gr.DrawString("THƯ VIỆN", fDam, Brushes.Black, new RectangleF(v.Left, y, v.Width, 24), giua); y += 30;
-                    gr.DrawString("PHIẾU MƯỢN SÁCH", fTo, Brushes.Black, new RectangleF(v.Left, y, v.Width, 36), giua); y += 40;
-                    gr.DrawString($"Số phiếu: {maPhieu}", f, Brushes.Black, new RectangleF(v.Left, y, v.Width, 24), giua); y += 40;
+                    gr.DrawString(tenDonVi, fDam, Brushes.Black, new RectangleF(v.Left, y, v.Width, 24), giua); y += 24;
+                    if (!string.IsNullOrWhiteSpace(diaChiDonVi))
+                    {
+                        gr.DrawString(diaChiDonVi, fNghieng, Brushes.DimGray, new RectangleF(v.Left, y, v.Width, 22), giua);
+                        y += 24;
+                    }
+                    gr.DrawString("PHIẾU MƯỢN SÁCH", fTo, Brushes.Black, new RectangleF(v.Left, y, v.Width, 36), giua); y += 38;
+                    gr.DrawString($"Số phiếu: {maPhieu}", f, Brushes.Black, new RectangleF(v.Left, y, v.Width, 24), giua); y += 36;
 
                     void Dong(string nhan, string giaTri)
                     {
@@ -134,14 +145,14 @@ namespace GUI
                         y += 28;
                     }
                     Dong("Độc giả:", docGia);
-                    Dong("Ngày mượn:", DateTime.Today.ToString("dd/MM/yyyy"));
+                    Dong("Ngày mượn:", ngayMuon.ToString("dd/MM/yyyy"));
                     Dong("Hạn trả:", hanTra.ToString("dd/MM/yyyy"));
-                    Dong("Thủ thư:", PhienDangNhap.TaiKhoan?.HoTen);
+                    Dong("Thủ thư:", nguoiLap);
                     y += 10;
                     gr.DrawString("Danh sách sách mượn:", fDam, Brushes.Black, v.Left, y); y += 28;
                     for (int i = 0; i < dsSach.Count; i++) { gr.DrawString($"  {i + 1}. {dsSach[i]}", f, Brushes.Black, v.Left, y); y += 26; }
                     y += 16;
-                    gr.DrawString($"Trả sách quá hạn bị phạt {QuyDinh.TienPhatMoiNgay:#,##0} đ/ngày/cuốn.",
+                    gr.DrawString($"Trả sách quá hạn bị phạt {UI.Tien(QuyDinh.TienPhatMoiNgay)} đ/ngày/cuốn.",
                         fNghieng, Brushes.DimGray, v.Left, y);
                     y += 50;
                     float nua = v.Width / 2f;
@@ -153,44 +164,62 @@ namespace GUI
         }
 
         // ======================= IN BIÊN LAI TRẢ SÁCH / THU PHẠT =======================
-        public static void InPhieuTra(string docGia, DateTime ngayTra, IList<string> dsSachTra, decimal tongPhat)
+        public static void InPhieuTra(
+            string docGia, DateTime ngayTra, IList<string> dsSachTra,
+            decimal tongPhat, decimal tongBoiThuong = 0, bool daThuDu = true)
         {
+            string tenDonVi = QuyDinh.TenDonVi;
+            string diaChiDonVi = QuyDinh.DiaChiDonVi;
+            decimal tongThu = tongPhat + tongBoiThuong;
+
             var doc = new PrintDocument { DocumentName = "Biên lai trả sách" };
             doc.PrintPage += (s, e) =>
             {
                 var gr = e.Graphics;
                 var v = e.MarginBounds;
                 float y = v.Top;
-                var giua = new StringFormat { Alignment = StringAlignment.Center };
+                using (var giua = new StringFormat { Alignment = StringAlignment.Center })
                 using (var fTo = new Font("Segoe UI", 18, FontStyle.Bold))
                 using (var fDam = new Font("Segoe UI", 11, FontStyle.Bold))
                 using (var f = new Font("Segoe UI", 11))
                 using (var fNghieng = new Font("Segoe UI", 10, FontStyle.Italic))
                 {
-                    gr.DrawString("THƯ VIỆN", fDam, Brushes.Black, new RectangleF(v.Left, y, v.Width, 24), giua); y += 30;
+                    gr.DrawString(tenDonVi, fDam, Brushes.Black, new RectangleF(v.Left, y, v.Width, 24), giua); y += 24;
+                    if (!string.IsNullOrWhiteSpace(diaChiDonVi))
+                    {
+                        gr.DrawString(diaChiDonVi, fNghieng, Brushes.DimGray, new RectangleF(v.Left, y, v.Width, 22), giua);
+                        y += 24;
+                    }
                     gr.DrawString("BIÊN LAI TRẢ SÁCH & THU TIỀN PHẠT", fTo, Brushes.Black, new RectangleF(v.Left, y, v.Width, 36), giua); y += 40;
 
                     void Dong(string nhan, string giaTri)
                     {
                         gr.DrawString(nhan, fDam, Brushes.Black, v.Left, y);
-                        gr.DrawString(giaTri, f, Brushes.Black, v.Left + 160, y);
+                        gr.DrawString(giaTri, f, Brushes.Black, v.Left + 180, y);
                         y += 28;
                     }
                     Dong("Độc giả:", docGia);
-                    Dong("Ngày trả:", ngayTra.ToString("dd/MM/yyyy HH:mm"));
+                    Dong("Ngày trả:", ngayTra.ToString("dd/MM/yyyy"));
                     Dong("Thủ thư tiếp nhận:", PhienDangNhap.TaiKhoan?.HoTen);
                     Dong("Số cuốn đã trả:", $"{dsSachTra.Count} cuốn");
-                    Dong("Tổng tiền phạt:", tongPhat > 0 ? $"{tongPhat:#,##0} VNĐ" : "0 VNĐ (Không trễ hạn)");
+                    Dong("Tiền phạt quá hạn:", tongPhat > 0 ? $"{UI.Tien(tongPhat)} VNĐ" : "0 VNĐ");
+                    if (tongBoiThuong > 0)
+                        Dong("Tiền bồi thường:", $"{UI.Tien(tongBoiThuong)} VNĐ");
+                    Dong("Tổng phải thu:", tongThu > 0 ? $"{UI.Tien(tongThu)} VNĐ" : "0 VNĐ (Không phát sinh phí)");
                     y += 10;
                     gr.DrawString("Danh sách sách đã trả:", fDam, Brushes.Black, v.Left, y); y += 28;
                     for (int i = 0; i < dsSachTra.Count; i++) { gr.DrawString($"  {i + 1}. {dsSachTra[i]}", f, Brushes.Black, v.Left, y); y += 26; }
                     y += 16;
-                    gr.DrawString(tongPhat > 0 ? "Đã thu đủ tiền phạt quá hạn theo quy định thư viện." : "Sách đã được hoàn trả đầy đủ và đúng hạn.",
-                        fNghieng, Brushes.DimGray, v.Left, y);
+                    string ghiChu = tongThu == 0
+                        ? "Sách đã được hoàn trả đầy đủ và đúng hạn."
+                        : (daThuDu
+                            ? "Xác nhận: Đã thu đủ tiền phạt / bồi thường theo quy định thư viện."
+                            : "Lưu ý: Chưa thu tiền phạt / bồi thường — ghi nợ độc giả.");
+                    gr.DrawString(ghiChu, fNghieng, Brushes.DimGray, v.Left, y);
                     y += 50;
                     float nua = v.Width / 2f;
                     gr.DrawString("Người nộp / Độc giả\n(Ký, ghi rõ họ tên)", fDam, Brushes.Black, new RectangleF(v.Left, y, nua, 60), giua);
-                    gr.DrawString("Thủ thư thu tiền\n(Ký, đóng dấu)", fDam, Brushes.Black, new RectangleF(v.Left + nua, y, nua, 60), giua);
+                    gr.DrawString("Thủ thư tiếp nhận\n(Ký, đóng dấu)", fDam, Brushes.Black, new RectangleF(v.Left + nua, y, nua, 60), giua);
                 }
             };
             XemTruoc(doc);

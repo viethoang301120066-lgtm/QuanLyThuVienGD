@@ -20,9 +20,11 @@ namespace GUI
             this.pnlLoc = new System.Windows.Forms.Panel();
             this.lblTim = new System.Windows.Forms.Label();
             this.txtTimKiem = new System.Windows.Forms.TextBox();
-            this.chkQuaHan = new System.Windows.Forms.CheckBox();
+            this.cbLocTinhTrang = new System.Windows.Forms.ComboBox();
             this.btnTraSach = new System.Windows.Forms.Button();
             this.btnGiaHan = new System.Windows.Forms.Button();
+            this.btnInLai = new System.Windows.Forms.Button();
+            this.btnHuyPhieu = new System.Windows.Forms.Button();
             this.pnlDuoi = new System.Windows.Forms.Panel();
             this.btnIn = new System.Windows.Forms.Button();
             this.btnXuatExcel = new System.Windows.Forms.Button();
@@ -53,8 +55,9 @@ namespace GUI
             //
             this.tabMain.Name = "tabMain";
             this.tabMain.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tabMain.Controls.Add(this.tabLichSu);
+            this.tabMain.TabIndex = 0;
             this.tabMain.Controls.Add(this.tabDangMuon);
+            this.tabMain.Controls.Add(this.tabLichSu);
             //
             // tabDangMuon
             //
@@ -70,9 +73,12 @@ namespace GUI
             this.pnlLoc.Name = "pnlLoc";
             this.pnlLoc.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlLoc.Size = new System.Drawing.Size(980, 50);
+            this.pnlLoc.TabIndex = 0;
+            this.pnlLoc.Controls.Add(this.btnHuyPhieu);
+            this.pnlLoc.Controls.Add(this.btnInLai);
             this.pnlLoc.Controls.Add(this.btnGiaHan);
             this.pnlLoc.Controls.Add(this.btnTraSach);
-            this.pnlLoc.Controls.Add(this.chkQuaHan);
+            this.pnlLoc.Controls.Add(this.cbLocTinhTrang);
             this.pnlLoc.Controls.Add(this.txtTimKiem);
             this.pnlLoc.Controls.Add(this.lblTim);
             //
@@ -86,24 +92,26 @@ namespace GUI
             // txtTimKiem
             //
             this.txtTimKiem.Name = "txtTimKiem";
-            this.txtTimKiem.Location = new System.Drawing.Point(90, 10);
-            this.txtTimKiem.Size = new System.Drawing.Size(280, 30);
+            this.txtTimKiem.Location = new System.Drawing.Point(78, 10);
+            this.txtTimKiem.Size = new System.Drawing.Size(175, 30);
+            this.txtTimKiem.TabIndex = 1;
             //
-            // chkQuaHan
+            // cbLocTinhTrang
             //
-            this.chkQuaHan.Name = "chkQuaHan";
-            this.chkQuaHan.AutoSize = true;
-            this.chkQuaHan.Location = new System.Drawing.Point(385, 12);
-            this.chkQuaHan.Text = "Chỉ hiện sách quá hạn";
-            this.chkQuaHan.ForeColor = System.Drawing.Color.FromArgb(185, 28, 28);
-            this.chkQuaHan.CheckedChanged += new System.EventHandler(this.chkQuaHan_CheckedChanged);
+            this.cbLocTinhTrang.Name = "cbLocTinhTrang";
+            this.cbLocTinhTrang.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbLocTinhTrang.Location = new System.Drawing.Point(261, 10);
+            this.cbLocTinhTrang.Size = new System.Drawing.Size(170, 31);
+            this.cbLocTinhTrang.TabIndex = 2;
+            this.cbLocTinhTrang.SelectedIndexChanged += new System.EventHandler(this.cbLocTinhTrang_SelectedIndexChanged);
             //
             // btnTraSach
             //
             this.btnTraSach.Name = "btnTraSach";
             this.btnTraSach.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTraSach.Location = new System.Drawing.Point(590, 7);
-            this.btnTraSach.Size = new System.Drawing.Size(160, 34);
+            this.btnTraSach.Location = new System.Drawing.Point(440, 7);
+            this.btnTraSach.Size = new System.Drawing.Size(145, 34);
+            this.btnTraSach.TabIndex = 3;
             this.btnTraSach.Text = "Trả sách đã chọn";
             this.btnTraSach.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnTraSach.BackColor = System.Drawing.Color.FromArgb(16, 185, 129);
@@ -115,8 +123,9 @@ namespace GUI
             //
             this.btnGiaHan.Name = "btnGiaHan";
             this.btnGiaHan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnGiaHan.Location = new System.Drawing.Point(760, 7);
-            this.btnGiaHan.Size = new System.Drawing.Size(190, 34);
+            this.btnGiaHan.Location = new System.Drawing.Point(593, 7);
+            this.btnGiaHan.Size = new System.Drawing.Size(152, 34);
+            this.btnGiaHan.TabIndex = 4;
             this.btnGiaHan.Text = "Gia hạn (+7 ngày)";
             this.btnGiaHan.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnGiaHan.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
@@ -124,12 +133,40 @@ namespace GUI
             this.btnGiaHan.UseVisualStyleBackColor = false;
             this.btnGiaHan.Click += new System.EventHandler(this.btnGiaHan_Click);
             //
+            // btnInLai
+            //
+            this.btnInLai.Name = "btnInLai";
+            this.btnInLai.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnInLai.Location = new System.Drawing.Point(753, 7);
+            this.btnInLai.Size = new System.Drawing.Size(112, 34);
+            this.btnInLai.TabIndex = 5;
+            this.btnInLai.Text = "In lại phiếu";
+            this.btnInLai.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnInLai.BackColor = System.Drawing.Color.White;
+            this.btnInLai.UseVisualStyleBackColor = false;
+            this.btnInLai.Click += new System.EventHandler(this.btnInLai_Click);
+            //
+            // btnHuyPhieu
+            //
+            this.btnHuyPhieu.Name = "btnHuyPhieu";
+            this.btnHuyPhieu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHuyPhieu.Location = new System.Drawing.Point(873, 7);
+            this.btnHuyPhieu.Size = new System.Drawing.Size(100, 34);
+            this.btnHuyPhieu.TabIndex = 6;
+            this.btnHuyPhieu.Text = "Hủy phiếu";
+            this.btnHuyPhieu.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnHuyPhieu.BackColor = System.Drawing.Color.FromArgb(239, 68, 68);
+            this.btnHuyPhieu.ForeColor = System.Drawing.Color.White;
+            this.btnHuyPhieu.UseVisualStyleBackColor = false;
+            this.btnHuyPhieu.Click += new System.EventHandler(this.btnHuyPhieu_Click);
+            //
             // pnlDuoi
             //
             this.pnlDuoi.Name = "pnlDuoi";
             this.pnlDuoi.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlDuoi.Size = new System.Drawing.Size(1000, 42);
             this.pnlDuoi.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
+            this.pnlDuoi.TabIndex = 2;
             this.pnlDuoi.Controls.Add(this.lblKetQua);
             this.pnlDuoi.Controls.Add(this.btnXuatExcel);
             this.pnlDuoi.Controls.Add(this.btnIn);
@@ -138,7 +175,8 @@ namespace GUI
             //
             this.btnIn.Name = "btnIn";
             this.btnIn.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btnIn.Size = new System.Drawing.Size(110, 34);
+            this.btnIn.Size = new System.Drawing.Size(138, 34);
+            this.btnIn.TabIndex = 2;
             this.btnIn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnIn.Text = "In / Xem trước";
             this.btnIn.BackColor = System.Drawing.Color.White;
@@ -151,6 +189,7 @@ namespace GUI
             this.btnXuatExcel.Name = "btnXuatExcel";
             this.btnXuatExcel.Dock = System.Windows.Forms.DockStyle.Right;
             this.btnXuatExcel.Size = new System.Drawing.Size(110, 34);
+            this.btnXuatExcel.TabIndex = 1;
             this.btnXuatExcel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnXuatExcel.Text = "Xuất Excel";
             this.btnXuatExcel.BackColor = System.Drawing.Color.FromArgb(21, 128, 61);
@@ -164,13 +203,14 @@ namespace GUI
             this.lblKetQua.Name = "lblKetQua";
             this.lblKetQua.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblKetQua.ForeColor = System.Drawing.Color.DimGray;
-            this.lblKetQua.Text = "Mẹo: giữ Ctrl/Shift để chọn nhiều sách và trả cùng lúc.";
+            this.lblKetQua.Text = "Mẹo: giữ Ctrl/Shift để chọn nhiều cuốn trả cùng lúc hoặc gia hạn từng cuốn.";
             this.lblKetQua.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
             // dgvDangMuon
             //
             this.dgvDangMuon.Name = "dgvDangMuon";
             this.dgvDangMuon.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvDangMuon.TabIndex = 1;
             this.dgvDangMuon.DataBindingComplete += new System.Windows.Forms.DataGridViewBindingCompleteEventHandler(this.dgvDangMuon_DataBindingComplete);
             //
             // tabLichSu
@@ -187,6 +227,7 @@ namespace GUI
             this.pnlLocLS.Name = "pnlLocLS";
             this.pnlLocLS.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlLocLS.Size = new System.Drawing.Size(980, 50);
+            this.pnlLocLS.TabIndex = 0;
             this.pnlLocLS.Controls.Add(this.txtTimLichSu);
             this.pnlLocLS.Controls.Add(this.lblTimLS);
             //
@@ -202,6 +243,7 @@ namespace GUI
             this.txtTimLichSu.Name = "txtTimLichSu";
             this.txtTimLichSu.Location = new System.Drawing.Point(90, 10);
             this.txtTimLichSu.Size = new System.Drawing.Size(340, 30);
+            this.txtTimLichSu.TabIndex = 1;
             //
             // pnlDuoiLS
             //
@@ -209,6 +251,7 @@ namespace GUI
             this.pnlDuoiLS.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlDuoiLS.Size = new System.Drawing.Size(1000, 42);
             this.pnlDuoiLS.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
+            this.pnlDuoiLS.TabIndex = 2;
             this.pnlDuoiLS.Controls.Add(this.lblKetQuaLS);
             this.pnlDuoiLS.Controls.Add(this.btnXuatExcelLS);
             this.pnlDuoiLS.Controls.Add(this.btnInLS);
@@ -217,7 +260,8 @@ namespace GUI
             //
             this.btnInLS.Name = "btnInLS";
             this.btnInLS.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btnInLS.Size = new System.Drawing.Size(110, 34);
+            this.btnInLS.Size = new System.Drawing.Size(138, 34);
+            this.btnInLS.TabIndex = 2;
             this.btnInLS.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnInLS.Text = "In / Xem trước";
             this.btnInLS.BackColor = System.Drawing.Color.White;
@@ -230,6 +274,7 @@ namespace GUI
             this.btnXuatExcelLS.Name = "btnXuatExcelLS";
             this.btnXuatExcelLS.Dock = System.Windows.Forms.DockStyle.Right;
             this.btnXuatExcelLS.Size = new System.Drawing.Size(110, 34);
+            this.btnXuatExcelLS.TabIndex = 1;
             this.btnXuatExcelLS.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnXuatExcelLS.Text = "Xuất Excel";
             this.btnXuatExcelLS.BackColor = System.Drawing.Color.FromArgb(21, 128, 61);
@@ -250,6 +295,7 @@ namespace GUI
             //
             this.dgvLichSu.Name = "dgvLichSu";
             this.dgvLichSu.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvLichSu.TabIndex = 1;
             //
             // tmrTimKiem
             //
@@ -258,7 +304,8 @@ namespace GUI
             //
             // frmTraSach
             //
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(1000, 640);
             this.Controls.Add(this.tabMain);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
@@ -268,13 +315,16 @@ namespace GUI
             this.tabMain.ResumeLayout(false);
             this.tabDangMuon.ResumeLayout(false);
             this.pnlLoc.ResumeLayout(false);
+            this.pnlLoc.PerformLayout();
             this.pnlDuoi.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvDangMuon)).EndInit();
             this.tabLichSu.ResumeLayout(false);
             this.pnlLocLS.ResumeLayout(false);
+            this.pnlLocLS.PerformLayout();
             this.pnlDuoiLS.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvLichSu)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
         }
 
         #endregion
@@ -284,9 +334,11 @@ namespace GUI
         private System.Windows.Forms.Panel pnlLoc;
         private System.Windows.Forms.Label lblTim;
         private System.Windows.Forms.TextBox txtTimKiem;
-        private System.Windows.Forms.CheckBox chkQuaHan;
+        private System.Windows.Forms.ComboBox cbLocTinhTrang;
         private System.Windows.Forms.Button btnTraSach;
         private System.Windows.Forms.Button btnGiaHan;
+        private System.Windows.Forms.Button btnInLai;
+        private System.Windows.Forms.Button btnHuyPhieu;
         private System.Windows.Forms.Panel pnlDuoi;
         private System.Windows.Forms.Button btnIn;
         private System.Windows.Forms.Button btnXuatExcel;

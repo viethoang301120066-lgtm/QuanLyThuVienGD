@@ -42,6 +42,7 @@ namespace GUI
             //
             this.flpThe.Dock = System.Windows.Forms.DockStyle.Top;
             this.flpThe.Name = "flpThe";
+            this.flpThe.TabIndex = 0;
             this.flpThe.Size = new System.Drawing.Size(1000, 105);
             this.flpThe.AutoScroll = true;
             this.flpThe.WrapContents = false;
@@ -57,6 +58,7 @@ namespace GUI
             this.tlpNoiDung.Controls.Add(this.grpTopSach, 1, 1);
             this.tlpNoiDung.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpNoiDung.Name = "tlpNoiDung";
+            this.tlpNoiDung.TabIndex = 1;
             this.tlpNoiDung.RowCount = 2;
             this.tlpNoiDung.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tlpNoiDung.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
@@ -104,6 +106,7 @@ namespace GUI
             this.grpQuaHan.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.grpQuaHan.ForeColor = System.Drawing.Color.FromArgb(185, 28, 28);
             this.grpQuaHan.Name = "grpQuaHan";
+            this.grpQuaHan.TabIndex = 0;
             this.grpQuaHan.Text = "Sách quá hạn cần thu hồi";
             //
             // dgvQuaHan
@@ -111,6 +114,7 @@ namespace GUI
             this.dgvQuaHan.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvQuaHan.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.dgvQuaHan.Name = "dgvQuaHan";
+            this.dgvQuaHan.TabIndex = 0;
             //
             // grpTopSach
             //
@@ -118,6 +122,7 @@ namespace GUI
             this.grpTopSach.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grpTopSach.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.grpTopSach.Name = "grpTopSach";
+            this.grpTopSach.TabIndex = 1;
             this.grpTopSach.Text = "Top 5 sách được mượn nhiều nhất";
             //
             // dgvTopSach
@@ -125,10 +130,12 @@ namespace GUI
             this.dgvTopSach.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvTopSach.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.dgvTopSach.Name = "dgvTopSach";
+            this.dgvTopSach.TabIndex = 0;
             //
             // frmDashboard
             //
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
             this.ClientSize = new System.Drawing.Size(1000, 640);
             this.Controls.Add(this.tlpNoiDung);

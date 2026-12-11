@@ -10,10 +10,14 @@ namespace GUI
 {
     /// <summary>
     /// Ghi file Excel .xlsx thật (định dạng Office Open XML) chỉ bằng thư viện có sẵn của .NET Framework,
-    /// không cần cài Office hay NuGet. Dòng đầu là tiêu đề cột (nền xanh, chữ trắng đậm).
+    /// không cần cài Office hay NuGet.
+    /// T-17: Ngày tháng (DateTime) được ghi dưới dạng số serial ngày thật kèm style numFmtId=14
+    /// để Excel sắp xếp, lọc và lập PivotTable theo ngày chính xác.
     /// </summary>
     public static class XlsxWriter
     {
+        private static readonly DateTime ExcelEpoch = new DateTime(1899, 12, 30);
+
         public static void Ghi(string duongDan, string tenSheet, string[] tieuDeCot, List<object[]> dong)
         {
             if (File.Exists(duongDan)) File.Delete(duongDan);
@@ -40,7 +44,7 @@ namespace GUI
                     "<Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/>" +
                     "<Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/>" +
                     "</Relationships>");
-                // Style: 0 = thường, 1 = tiêu đề (đậm, trắng, nền xanh), 2 = số có phân cách hàng nghìn
+                // Style: 0 = thường, 1 = tiêu đề (đậm, trắng, nền xanh), 2 = số có phân cách hàng nghìn, 3 = ngày thật (numFmtId=14)
                 Them(zip, "xl/styles.xml",
                     "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\">" +
                     "<fonts count=\"2\"><font><sz val=\"11\"/><name val=\"Calibri\"/></font>" +
@@ -49,9 +53,12 @@ namespace GUI
                     "<fill><patternFill patternType=\"solid\"><fgColor rgb=\"FF2563EB\"/><bgColor indexed=\"64\"/></patternFill></fill></fills>" +
                     "<borders count=\"1\"><border><left/><right/><top/><bottom/><diagonal/></border></borders>" +
                     "<cellStyleXfs count=\"1\"><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\"/></cellStyleXfs>" +
-                    "<cellXfs count=\"3\"><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\"/>" +
+                    "<cellXfs count=\"4\">" +
+                    "<xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\"/>" +
                     "<xf numFmtId=\"0\" fontId=\"1\" fillId=\"2\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\"/>" +
-                    "<xf numFmtId=\"3\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\"/></cellXfs>" +
+                    "<xf numFmtId=\"3\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\"/>" +
+                    "<xf numFmtId=\"14\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\"/>" +
+                    "</cellXfs>" +
                     "<cellStyles count=\"1\"><cellStyle name=\"Normal\" xfId=\"0\" builtinId=\"0\"/></cellStyles>" +
                     "</styleSheet>");
                 Them(zip, "xl/worksheets/sheet1.xml", TaoSheet(tieuDeCot, dong));
@@ -85,7 +92,15 @@ namespace GUI
                 {
                     object v = dong[i][c];
                     string refO = TenCot(c) + r;
-                    if (v is int || v is long || v is short)
+                    if (v == null || v is DBNull)
+                        sb.Append(OChu(refO, "", 0));
+                    else if (v is DateTime dt)
+                    {
+                        // T-17: Ghi số serial ngày chuẩn Excel (style 3 -> numFmtId=14)
+                        double serial = (dt.Date - ExcelEpoch).TotalDays;
+                        sb.Append($"<c r=\"{refO}\" s=\"3\"><v>{serial.ToString(CultureInfo.InvariantCulture)}</v></c>");
+                    }
+                    else if (v is int || v is long || v is short)
                         sb.Append($"<c r=\"{refO}\"><v>{Convert.ToString(v, CultureInfo.InvariantCulture)}</v></c>");
                     else if (v is decimal || v is double || v is float)
                         sb.Append($"<c r=\"{refO}\" s=\"2\"><v>{Convert.ToString(v, CultureInfo.InvariantCulture)}</v></c>");
@@ -94,14 +109,22 @@ namespace GUI
                 }
                 sb.Append("</row>");
             }
-            sb.Append("</sheetData></worksheet>");
+            sb.Append("</sheetData>");
+            // Bật AutoFilter cho toàn bộ bảng dữ liệu (trang 13 báo cáo nâng cấp)
+            if (tieuDeCot.Length > 0)
+            {
+                int lastRow = Math.Max(1, dong.Count + 1);
+                string lastCol = TenCot(tieuDeCot.Length - 1);
+                sb.Append($"<autoFilter ref=\"A1:{lastCol}{lastRow}\"/>");
+            }
+            sb.Append("</worksheet>");
             return sb.ToString();
         }
 
         private static string ChuoiO(object v)
         {
             if (v == null || v is DBNull) return "";
-            if (v is DateTime d) return d.ToString("dd/MM/yyyy");
+            if (v is DateTime d) return d.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture);
             return Convert.ToString(v, CultureInfo.InvariantCulture);
         }
 
